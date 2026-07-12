@@ -9,7 +9,8 @@
 <h2 align="center">a Swift framework for static sites and server-side rendering</h2>
 
 <p align="center">
-   <img src="https://img.shields.io/badge/macOS-15.6+-2980b9.svg" />
+   <img src="https://img.shields.io/badge/iOS-18.0+-2980b9.svg" />
+   <img src="https://img.shields.io/badge/macOS-15.0+-2980b9.svg" />
    <img src="https://img.shields.io/badge/swift-6.2+-8e44ad.svg" />
    <img src="https://img.shields.io/badge/docs-raptor.build-e24b4a.svg" />
 </p>
@@ -23,6 +24,20 @@ Raptor is a Swift static site generator that brings the SwiftUI developer experi
 Raptor uses the latest Swift features and leverages advancements in vanilla HTML and CSS to generate modern, semantically correct websites. While its syntax mirrors SwiftUI, Raptor is not a SwiftUI-to-HTML converter. It's purpose-built for the web. As such, invalid layouts, missing content, and incompatible configurations are caught during compilation—not at runtime or in the browser.
 
 To get started, visit: https://raptor.build/getting-started.
+
+---
+
+## Supported Platforms
+
+The `Raptor`, `RaptorHTML`, and `RaptorVapor` library products support iOS 18 or later and macOS 15 or later. The `RaptorCLI` executable is not part of iOS support and remains intended for development and static publishing workflows.
+
+On iOS, Raptor can render code-defined pages inside an embedded Vapor application. Use `configureEmbeddedRaptorSite(_:)` when the host application owns route registration, middleware, and asset delivery:
+
+```swift
+app.configureEmbeddedRaptorSite(MySite())
+```
+
+This embedded configuration does not publish files, load Markdown content, call `Site.prepare()`, or register routes and middleware automatically.
 
 ---
 

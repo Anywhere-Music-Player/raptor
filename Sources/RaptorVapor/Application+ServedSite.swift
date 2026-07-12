@@ -37,6 +37,9 @@ extension Application {
 
     /// Configures Raptor for embedded server-side rendering without publishing
     /// files, registering routes, or installing middleware.
+    ///
+    /// This configuration is intended for code-defined pages. It does not load
+    /// Markdown content or call the site's `prepare()` method.
     public func configureEmbeddedRaptorSite(_ site: some Site) {
         self.site = ResolvedSite(
             site: site,

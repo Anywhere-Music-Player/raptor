@@ -51,6 +51,9 @@ let package = Package(
             name: "RaptorTesting",
             dependencies: ["Raptor", "RaptorHTML"]),
         .testTarget(
+            name: "RaptorVaporTesting",
+            dependencies: ["RaptorVapor"]),
+        .testTarget(
             name: "RaptorCLITesting",
             dependencies: ["RaptorCLI"])
     ]
