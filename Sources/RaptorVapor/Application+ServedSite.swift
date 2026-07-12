@@ -5,6 +5,7 @@
 // See LICENSE for license information.
 //
 
+import Foundation
 import Vapor
 import Raptor
 
@@ -32,6 +33,17 @@ extension Application {
         configureRaptorStaticFileServing() // auto-mount Raptor’s .build assets
         registerRaptorRoutes()
         middleware.use(RaptorErrorMiddleware())
+    }
+
+    /// Configures Raptor for embedded server-side rendering without publishing
+    /// files, registering routes, or installing middleware.
+    public func configureEmbeddedRaptorSite(_ site: some Site) {
+        self.site = ResolvedSite(
+            site: site,
+            posts: [],
+            rootDirectory: URL(filePath: "/dev/null"),
+            buildContext: BuildContext()
+        )
     }
 }
 
